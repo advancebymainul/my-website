@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capture Studio | Luxury Wedding Photography</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b0a0d;
+    --card: #17161b;
+    --gold: #d6b45c;
+    --cream: #e9dfca;
+    --muted: #aaa39a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #28252a;
+    position: sticky;
+    top: 0;
+    background: rgba(11,10,13,.96);
+    z-index: 100;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 13px;
+    color: #ccc;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* Hero */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 90px 10%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1800')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    color: #d0cbc4;
+    line-height: 1.9;
+    max-width: 450px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+/* Common sections */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-heading small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    margin: 16px 0;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+}
+
+/* Packages */
+
+.packages {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #343039;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 28px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-top small {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.price {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    white-space: nowrap;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+    margin: 12px 0 22px;
+}
+
+.card ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.card li {
+    color: #d0cbc4;
+    font-size: 13px;
+    margin: 13px 0;
+}
+
+.card li::before {
+    content: "✦";
+    color: var(--gold);
+    margin-right: 12px;
+}
+
+.card .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* About */
+
+.about {
+    text-align: center;
+    background: #121116;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.about p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Booking */
+
+.booking-container {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid #38333a;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.booking input,
+.booking select,
+.booking textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #0e0d11;
+    border: 1px solid #38333a;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.booking input:focus,
+.booking select:focus,
+.booking textarea:focus {
+    border-color: var(--gold);
+}
+
+.booking button {
+    width: 100%;
+    background: var(--gold);
+    color: #111;
+    padding: 16px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.booking button:hover {
+    background: #e9ca79;
+}
+
+/* Footer */
+
+footer {
+    background: #070609;
+    border-top: 1px solid #29252b;
+    padding: 45px 8%;
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 70px 7%;
+        background-position: center;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .gallery img {
+        height: 180px;
+    }
+
+    .packages {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 210px;
+    }
+
+    .booking-container {
+        padding: 22px;
+    }
+
+    .about h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CAPTURE STUDIO</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#packages">SESSIONS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#booking">BOOKING</a>
+    </nav>
+</header>
+
+<!-- Homepage -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="small-title">WEDDING PHOTOGRAPHY</div>
+
+        <h1>
+            Your moments.<br>
+            Our <span>forever story.</span>
+        </h1>
+
+        <p>
+            Every beautiful moment deserves to be remembered.
+            We capture your love, emotions and unforgettable memories.
+        </p>
+
+        <a href="#packages" class="btn">EXPLORE OUR SESSIONS</a>
+    </div>
+</div>
+
+<!-- Gallery -->
+
+<section id="gallery">
+
+    <div class="section-heading">
+        <small>OUR PORTFOLIO</small>
+        <h2>Moments worth <span>remembering.</span></h2>
+        <p>A collection of beautiful stories captured through our lens.</p>
+    </div>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Wedding">
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800" alt="Couple">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800" alt="Wedding">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800" alt="Wedding">
+        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800" alt="Wedding">
+        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800" alt="Wedding">
+    </div>
+
+</section>
+
+<!-- Packages -->
+
+<section id="packages">
+
+    <div class="section-heading">
+        <small>SESSIONS</small>
+        <h2>Choose your <span>love story.</span></h2>
+        <p>
+            Every package includes color grading, private gallery,
+            and our signature photography experience.
+        </p>
+    </div>
+
+    <div class="packages">
+
+        <!-- 1. Muslim Wedding -->
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Muslim Wedding">
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Muslim Wedding</h3>
+
+                <p class="card-description">
+                    "A beautiful beginning. A timeless memory."
+                </p>
+
+                <ul>
+                    <li>Full Day Photography</li>
+                    <li>300 Edited Photos</li>
+                    <li>Premium Photo Album</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Photo Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Muslim Wedding - 15000 BDT')">
+                    BOOK MUSLIM WEDDING
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Hindu Wedding -->
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900" alt="Hindu Wedding">
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Hindu Wedding</h3>
+
+                <p class="card-description">
+                    "Traditions, emotions and forever memories."
+                </p>
+
+                <ul>
+                    <li>Full Day Photography</li>
+                    <li>300 Edited Photos</li>
+                    <li>Premium Photo Album</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Photo Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Hindu Wedding - 15000 BDT')">
+                    BOOK HINDU WEDDING
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. Birthday Photography -->
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900" alt="Birthday Photography">
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Birthday Photography</h3>
+
+                <p class="card-description">
+                    "Celebrate today. Remember forever."
+                </p>
+
+                <ul>
+                    <li>Full Day Photography</li>
+                    <li>300 Edited Photos</li>
+                    <li>Premium Photo Album</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Photo Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Birthday Photography - 15000 BDT')">
+                    BOOK BIRTHDAY
+                </a>
+            </div>
+        </div>
+
+        <!-- 4. Photography -->
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900" alt="Photography">
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Photography</h3>
+
+                <p class="card-description">
+                    "Every frame tells a beautiful story."
+                </p>
+
+                <ul>
+                    <li>Full Day Photography</li>
+                    <li>300 Edited Photos</li>
+                    <li>Premium Photo Album</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Photo Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Photography - 15000 BDT')">
+                    BOOK PHOTOGRAPHY
+                </a>
+            </div>
+        </div>
+
+        <!-- 5. Cinematography -->
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900" alt="Cinematography">
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Cinematography</h3>
+
+                <p class="card-description">
+                    "Your story, beautifully captured in motion."
+                </p>
+
+                <ul>
+                    <li>Full Day Cinematography</li>
+                    <li>Professional Video Coverage</li>
+                    <li>Cinematic Video Editing</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Video Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Cinematography - 15000 BDT')">
+                    BOOK CINEMATOGRAPHY
+                </a>
+            </div>
+        </div>
+<!-- 4. Photography -->
+
+        <div class="card">
+            <img src="img/photo-1519225421980-715cb0215aed.jfif" alt="Photography">
+            
+
+            <div class="card-content">
+                <div class="card-top">
+                    <small>FULL DAY</small>
+                    <div class="price">৳15,000</div>
+                </div>
+
+                <h3>Event Photography</h3>
+
+                <p class="card-description">
+                    "Every frame tells a beautiful story."
+                </p>
+
+                <ul>
+                    <li>Full Day Photography</li>
+                    <li>300 Edited Photos</li>
+                    <li>Premium Photo Album</li>
+                    <li>Professional Color Grading</li>
+                    <li>Private Online Gallery</li>
+                    <li>Digital Photo Delivery</li>
+                </ul>
+
+                <a href="#booking" class="btn"
+                onclick="selectPackage('Photography - 15000 BDT')">
+                    BOOK PHOTOGRAPHY
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About -->
+
+<section class="about" id="about">
+
+    <div class="about-content">
+        <small class="small-title">OUR PHILOSOPHY</small>
+
+        <h2>
+            We capture emotions,
+            <span style="color:var(--gold);font-style:italic;">
+                not just pictures.
+            </span>
+        </h2>
+
+        <p>
+            Your wedding is one of the most meaningful days of your life.
+            Our goal is to preserve every smile, every emotion and every
+            beautiful detail through timeless photography.
+        </p>
+    </div>
+
+</section>
+
+<!-- Booking -->
+
+<section id="booking">
+
+    <div class="section-heading">
+        <small>LET'S CREATE MEMORIES</small>
+        <h2>Reserve your <span>special day.</span></h2>
+        <p>Fill out the form and send us your booking request.</p>
+    </div>
+
+    <div class="booking-container">
+
+        <form class="booking" id="bookingForm">
+
+            <input type="text" id="name"
+            placeholder="Your Full Name" required>
+
+            <input type="tel" id="phone"
+            placeholder="Your Phone Number" required>
+
+            <select id="event" required>
+                <option value="">Select Event</option>
+                <option>Muslim Wedding</option>
+                <option>Hindu Wedding</option>
+                <option>Birthday Photography</option>
+                <option>Photography</option>
+                <option>Cinematography</option>
+                <option>Other Photography</option>
+            </select>
+
+            <select id="package" required>
+                <option value="">Select Package</option>
+                <option>Muslim Wedding - 15000 BDT</option>
+                <option>Hindu Wedding - 15000 BDT</option>
+                <option>Birthday Photography - 15000 BDT</option>
+                <option>Photography - 15000 BDT</option>
+                <option>Cinematography - 15000 BDT</option>
+            </select>
+
+            <input type="date" id="date" required>
+
+            <textarea id="message" rows="4"
+            placeholder="Tell us about your special day..."></textarea>
+
+            <button type="submit">
+                SEND BOOKING REQUEST
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+    <h3>CAPTURE STUDIO</h3>
+    <p>Creating timeless memories through photography.</p>
+    <p>© 2026 Capture Studio | All Rights Reserved</p>
+</footer>
+
+<script>
+
+function selectPackage(packageName) {
+    document.getElementById("package").value = packageName;
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const whatsappNumber = "8801887513619";
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const event = document.getElementById("event").value;
+    const pack = document.getElementById("package").value;
+    const date = document.getElementById("date").value;
+    const message = document.getElementById("message").value;
+
+    const text = `New Photography Booking Request!
+
+Name: ${name}
+Phone: ${phone}
+Event: ${event}
+Package: ${pack}
+Date: ${date}
+Details: ${message}`;
+
+    const url = "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
+
+

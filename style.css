@@ -5,3 +5,11 @@
     max-width: 950px;
     margin: auto;
 }
+
+@media (max-width: 600px) {
+    .packages {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 15px;
+    }
+}
